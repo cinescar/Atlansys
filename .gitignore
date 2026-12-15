@@ -4,3 +4,12 @@ __pycache__/
 data/
 ._*
 .DS_Store
+.env.*
+!.env.example
+*.db
+*.sqlite
+*.sqlite3
+*.pem
+*.key
+secrets/
+secretos/
