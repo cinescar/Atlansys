@@ -1,9 +1,8 @@
--- Bank sessions authorised through Enable Banking.
 CREATE TABLE IF NOT EXISTS connections (
     id            INTEGER PRIMARY KEY,
     session_id    TEXT NOT NULL UNIQUE,
     bank          TEXT NOT NULL,
-    valid_until   TEXT NOT NULL,                 -- ISO 8601, UTC
+    valid_until   TEXT NOT NULL,                 
     status        TEXT NOT NULL DEFAULT 'active'
                   CHECK (status IN ('active', 'expired', 'error')),
     created_at    TEXT NOT NULL,
@@ -14,7 +13,7 @@ CREATE TABLE IF NOT EXISTS connections (
 CREATE TABLE IF NOT EXISTS accounts (
     id             INTEGER PRIMARY KEY,
     connection_id  INTEGER NOT NULL REFERENCES connections(id) ON DELETE RESTRICT,
-    external_uid   TEXT NOT NULL UNIQUE,         -- account id given by the bank API
+    external_uid   TEXT NOT NULL UNIQUE,         -- account id given by enable banking API
     iban           TEXT,
     name           TEXT,
     currency       TEXT NOT NULL CHECK (length(currency) = 3)
