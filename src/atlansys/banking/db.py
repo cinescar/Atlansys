@@ -1,4 +1,5 @@
 import sqlite3
+from datetime import datetime, timezone
 from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parents[3]
@@ -17,3 +18,8 @@ def init_db():
   conn.executescript(schema)
   conn.commit()
   conn.close()
+
+def insert_transaction(conn,source,external_id,occurred_at,amount_cents,kind,description=None):
+  created_at = datetime.now(timezone.utc).isoformat()
+  cur = conn.execute("INSERT OR IGNORE INTO transactions (source, external_id, occurred_at, amount_cents, description, kind, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)", (source, external_id, occurred_at, amount_cents, description, kind, created_at))
+  return cur.rowcount == 1
