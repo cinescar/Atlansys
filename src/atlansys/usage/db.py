@@ -23,3 +23,7 @@ def init_db():
 def record_usage(conn, agent, model, input_tokens, output_tokens):
   created_at = datetime.now(timezone.utc).isoformat()
   conn.execute("INSERT INTO llm_usage (agent, model, input_tokens, output_tokens, created_at) VALUES (?, ?, ?, ?, ?)", (agent, model, input_tokens, output_tokens, created_at))
+
+def get_usage_by_agent(conn):
+  filas = conn.execute("SELECT agent, model, SUM(input_tokens) AS input_tokens, SUM(output_tokens) AS output_tokens FROM llm_usage GROUP BY agent, model").fetchall()
+  return [dict(fila) for fila in filas]
