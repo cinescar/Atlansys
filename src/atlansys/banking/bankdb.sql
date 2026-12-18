@@ -39,7 +39,7 @@ INSERT OR IGNORE INTO categories (name) VALUES ('uncategorized');
 -- One row per movement. Negative amount = money out, positive = money in.
 CREATE TABLE IF NOT EXISTS transactions (
     id            INTEGER PRIMARY KEY,
-    source        TEXT NOT NULL CHECK (source IN ('bank', 'shortcut')),
+    source        TEXT NOT NULL CHECK (source IN ('bank', 'shortcut', 'manual')),
     external_id   TEXT NOT NULL,                 -- bank id, or hash for shortcut payments
     account_id    INTEGER REFERENCES accounts(id) ON DELETE RESTRICT,  -- empty for card payments
     card          TEXT,
