@@ -1,0 +1,53 @@
+body { margin: 0; }
+ 
+.layout {
+  display: flex;
+  gap: 20px;
+  min-height: 100vh;
+  padding: 20px;
+  box-sizing: border-box;
+  color: white;
+  font-family: system-ui, sans-serif;
+  background: linear-gradient(135deg, #5b6cff, #b44cff 50%, #ff6b9a);
+}
+ 
+main { flex: 1; max-width: 700px; }
+ 
+.glass {
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 20px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+  padding: 16px;
+  margin-bottom: 16px;
+}
+ 
+.menu { width: 200px; height: fit-content; display: flex; flex-direction: column; gap: 8px; }
+ 
+button {
+  background: rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 12px;
+  color: white;
+  padding: 10px 14px;
+  cursor: pointer;
+}
+button.active { background: rgba(255, 255, 255, 0.45); }
+ 
+.form { display: flex; flex-wrap: wrap; gap: 8px; }
+input, select {
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  background: rgba(255, 255, 255, 0.2);
+  color: white;
+  padding: 10px;
+}
+input::placeholder { color: rgba(255, 255, 255, 0.7); }
+select option { color: black; }
+ 
+.row { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.2); }
+.negative { color: #ffd1d1; }
+.positive { color: #c9ffd8; }
+.error { width: 100%; color: #ffe08a; margin: 0; }
+ 

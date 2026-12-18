@@ -7,7 +7,7 @@ from atlansys.api.transactions import router as transaction_router
 app = FastAPI()
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173"],
+    allow_origins=["http://localhost:5173", "http://192.168.0.27:5173"],
     allow_methods=["GET", "POST"],
     allow_headers = ["*"]
 )
